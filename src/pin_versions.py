@@ -1,28 +1,21 @@
-"""
-Write requirements-lock.txt: the exact versions of the app's packages installed RIGHT NOW.
+"""Write requirements.txt with the exact versions installed in the current environment.
 
-Why: the saved models in models/*.joblib are only guaranteed to load with the scikit-learn
-version that trained them. Pinning the exact versions makes the Docker image (and anyone
-reproducing the project) use the same ones.
-
-Run this in the same virtual environment that ran notebook 03:
+Run it in the same environment that ran the notebooks (the one where the models were saved):
     python src/pin_versions.py
+Exact versions matter: scikit-learn can refuse to load a model saved by a different version.
 """
-import re
-import sys
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import version
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-lines = ["# Exact versions used to train and test the models (made by src/pin_versions.py)"]
-for raw in (root / "requirements-app.txt").read_text().splitlines():
-    raw = raw.split("#")[0].strip()
-    if not raw:
-        continue
-    name = re.split(r"[<>=!~ ]", raw)[0]
+PACKAGES = ["pandas", "numpy", "scipy", "scikit-learn", "matplotlib", "seaborn",
+            "plotly", "pyarrow", "joblib", "streamlit", "jupyter", "nbformat", "nbconvert"]
+
+lines = []
+for name in PACKAGES:
     try:
         lines.append(f"{name}=={version(name)}")
-    except PackageNotFoundError:
-        sys.exit(f"{name} is not installed in this environment")
-(root / "requirements-lock.txt").write_text("\n".join(lines) + "\n")
-print("\n".join(lines))
+    except Exception:
+        print(f"skipped {name}: not installed")      # e.g. nbformat on a minimal install
+out = Path(__file__).resolve().parents[1] / "requirements.txt"
+out.write_text("\n".join(lines) + "\n")
+print(f"wrote {out}\n" + "\n".join(lines))

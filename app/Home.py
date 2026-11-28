@@ -31,10 +31,12 @@ else:
     st.info("Run notebook 04 to create reports/test_results.json and show test scores here.")
 
 st.subheader("Pages")
-st.page_link("pages/1_Explore_Data.py", label="Explore the data: maps, gear types, seasons")
-st.page_link("pages/2_Predict_Fishing.py", label="Predict fishing for a place, month, gear and flag")
-st.page_link("pages/3_Identify_Gear.py", label="Identify the gear type from where and how a fleet operates")
-st.page_link("pages/4_Model_Performance.py", label="Model performance, validation and limitations")
+st.page_link("pages/1_Explore_Data.py", label="1. Explore the data: maps, gear types, seasons")
+st.page_link("pages/2_Preprocessing.py", label="2. Preprocessing choices and why, with live evidence")
+st.page_link("pages/3_Train_a_Model.py", label="3. Train a model yourself and compare algorithms")
+st.page_link("pages/4_Model_Performance.py", label="4. Model performance, validation and limitations")
+st.page_link("pages/5_Predict_Fishing.py", label="5. Predict fishing for a place, month, gear and flag")
+st.page_link("pages/6_Identify_Gear.py", label="6. Identify the gear type from where and how a fleet operates")
 
 st.subheader("How the models were built")
 st.markdown(

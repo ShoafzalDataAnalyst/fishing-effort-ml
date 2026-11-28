@@ -47,6 +47,12 @@ def load_sample() -> pd.DataFrame:
     return F.add_targets(df)
 
 
+@st.cache_data
+def prepared_sample() -> pd.DataFrame:
+    """Sample with geographic blocks and engineered features, ready for splitting and training."""
+    return F.engineer(F.add_geo_blocks(load_sample()))
+
+
 @st.cache_resource
 def load_model(name: str) -> dict:
     return joblib.load(MODELS / f"{name}.joblib")
