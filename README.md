@@ -3,6 +3,9 @@
 Machine Learning and Data Analytics (6COSC017C-n), Coursework 1.
 Student ID: **18503**
 
+Repository: https://github.com/ShoafzalDataAnalyst/fishing-effort-ml
+Live app: https://fishing-effort-ml.streamlit.app
+
 ## Project goal
 
 Using AIS-derived apparent fishing effort for 2024, this project:
